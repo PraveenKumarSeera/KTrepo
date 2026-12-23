@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sharon Telematics</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    color: #17243b;
+}
+
+/* NAVBAR */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px #0002;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #102d54;
+}
+
+.logo span {
+    color: #08a9d6;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #17243b;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #08a9d6;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HOME */
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    color: white;
+    background:
+    linear-gradient(90deg, #071c39ee, #071c3970),
+    url("https://images.unsplash.com/photo-1519003722824-194d4455a60c?w=1600")
+    center/cover;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 58px;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #08b9e8;
+}
+
+.hero p {
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.tag {
+    color: #08a9d6;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #08a9d6;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn:hover {
+    background: #087da8;
+}
+
+/* ABOUT */
+.about {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 90px 10%;
+}
+
+.about img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.about-image,
+.about-text {
+    flex: 1;
+}
+
+.about h2,
+.services h2,
+.why h2,
+.contact h2 {
+    font-size: 35px;
+    margin: 20px 0;
+}
+
+.about-text p {
+    line-height: 1.8;
+    color: #657187;
+    margin-bottom: 25px;
+}
+
+/* SERVICES */
+.services {
+    padding: 85px 8%;
+    text-align: center;
+    background: #f3f8fc;
+}
+
+.service-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 40px;
+}
+
+.service-card {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px #0001;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+}
+
+.service-icon {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #657187;
+    line-height: 1.7;
+}
+
+/* WHY US */
+.why {
+    padding: 90px 10%;
+    display: flex;
+    gap: 60px;
+    align-items: center;
+}
+
+.why > div {
+    flex: 1;
+}
+
+.why p {
+    line-height: 2;
+}
+
+.why-list {
+    background: #f0f8fc;
+    padding: 35px;
+    border-radius: 10px;
+    color: #087da8;
+    font-weight: bold;
+}
+
+/* CONTACT */
+.contact {
+    text-align: center;
+    padding: 85px 20px;
+    background: #f3f8fc;
+}
+
+.contact form {
+    max-width: 550px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact input,
+.contact textarea {
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.contact textarea {
+    height: 130px;
+}
+
+#response {
+    color: #087da8;
+    font-weight: bold;
+}
+
+/* FOOTER */
+footer {
+    background: #071c39;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+    line-height: 2;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 850px) {
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: white;
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .about,
+    .why {
+        flex-direction: column;
+    }
+
+    .service-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+}
+
+@media(max-width: 500px) {
+    .service-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header>
+    <div class="logo">
+        SHARON <span>TELEMATICS</span>
+    </div>
+
+    <nav id="nav">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<!-- HOME SECTION -->
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tag">SMART TECHNOLOGY. SMARTER JOURNEYS.</p>
+
+        <h1>
+            Track Smarter.<br>
+            <span>Move Better.</span>
+        </h1>
+
+        <p>
+            Transforming vehicle tracking and fleet management
+            with intelligent telematics solutions.
+        </p>
+
+        <a href="#services" class="btn">Explore Services</a>
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+    <div class="about-image">
+        <img
+        src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900"
+        alt="Company office">
+    </div>
+
+    <div class="about-text">
+        <p class="tag">ABOUT OUR COMPANY</p>
+
+        <h2>Welcome to Sharon Telematics</h2>
+
+        <p>
+            Sharon Telematics focuses on smart tracking and
+            technology-driven fleet management solutions.
+
+            Our goal is to help businesses improve visibility,
+            efficiency and operational control.
+        </p>
+
+        <a href="#contact" class="btn">Contact Us</a>
+    </div>
+
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services" id="services">
+
+    <p class="tag">WHAT WE DO</p>
+
+    <h2>Our Services</h2>
+
+    <div class="service-container">
+
+        <div class="service-card">
+            <div class="service-icon">📍</div>
+            <h3>GPS Tracking</h3>
+            <p>
+                Monitor vehicle locations and movements
+                with GPS tracking technology.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🚚</div>
+            <h3>Fleet Management</h3>
+            <p>
+                Manage fleet operations and improve
+                vehicle utilization.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">📊</div>
+            <h3>Live Monitoring</h3>
+            <p>
+                Get useful vehicle information and
+                tracking insights.
+            </p>
+        </div>
+
+        <div class="service-card">
+            <div class="service-icon">🛡️</div>
+            <h3>Vehicle Security</h3>
+            <p>
+                Support vehicle monitoring and
+                security management.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why" id="why">
+
+    <div>
+        <p class="tag">WHY CHOOSE US</p>
+
+        <h2>
+            Technology That Moves Your Business Forward
+        </h2>
+
+        <p>
+            We aim to deliver practical technology solutions
+            that help businesses monitor vehicles, manage
+            operations and make better decisions.
+        </p>
+    </div>
+
+    <div class="why-list">
+        <p>✓ Smart Tracking Solutions</p>
+        <p>✓ User-Friendly Technology</p>
+        <p>✓ Better Fleet Visibility</p>
+        <p>✓ Customer-Focused Support</p>
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+
+    <p class="tag">GET IN TOUCH</p>
+
+    <h2>Contact Sharon Telematics</h2>
+
+    <p>Have questions? Send us a message.</p>
+
+    <form id="contactForm">
+
+        <input
+        type="text"
+        id="name"
+        placeholder="Your Name"
+        required>
+
+        <input
+        type="email"
+        id="email"
+        placeholder="Your Email"
+        required>
+
+        <input
+        type="text"
+        id="subject"
+        placeholder="Subject"
+        required>
+
+        <textarea
+        id="message"
+        placeholder="Your Message"
+        required></textarea>
+
+        <button type="submit" class="btn">
+            Send Message
+        </button>
+
+    </form>
+
+    <p id="response"></p>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <h2>SHARON TELEMATICS</h2>
+
+    <p>
+        Smart Tracking | Better Management | Smarter Future
+    </p>
+
+    <p>
+        © 2026 Sharon Telematics. All Rights Reserved.
+    </p>
+
+</footer>
+
+<script>
+
+// MOBILE MENU
+function toggleMenu() {
+    document.getElementById("nav").classList.toggle("active");
+}
+
+// CLOSE MENU AFTER CLICK
+document.querySelectorAll("#nav a").forEach(link => {
+
+    link.addEventListener("click", function() {
+        document.getElementById("nav").classList.remove("active");
+    });
+
+});
+
+// CONTACT FORM
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+
+    document.getElementById("response").innerText =
+    "Thank you " + name + "! Your message has been received.";
+
+    this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
